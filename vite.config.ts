@@ -11,7 +11,7 @@ const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 const managedLinux = readExecutionProfile() === "managed-linux";
 
 const D1_DATABASE_ID =
-  process.env.CLOUDFLARE_D1_ID || "7846f597-14de-43a7-91bf-710863492af4";
+  process.env.CLOUDFLARE_D1_ID || "fd12a41f-7260-49c0-904d-945160cb0c2b";
 
 const localBindingConfig = {
   main: "vinext/server/fetch-handler",
