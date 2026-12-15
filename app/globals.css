@@ -62,3 +62,13 @@ button, input { font: inherit; }
 button { cursor: pointer; }
 ::selection { background: var(--primary); color: var(--primary-foreground); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; } }
+
+@keyframes plan-loading-spin {
+  to { transform: rotate(360deg); }
+}
+
+.plan-loading-spinner {
+  animation: plan-loading-spin 1s linear infinite;
+  animation-duration: 1s !important;
+  animation-iteration-count: infinite !important;
+}

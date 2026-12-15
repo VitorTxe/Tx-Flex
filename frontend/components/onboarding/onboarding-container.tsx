@@ -123,6 +123,12 @@ export function OnboardingContainer({
               </p>
             )}
 
+            {form.submitting && (
+              <p className="mt-5 text-sm text-white/70" role="status" aria-live="polite">
+                Estamos montando seu plano personalizado. Isso pode levar alguns instantes.
+              </p>
+            )}
+
             {/* Ações de Navegação */}
             <div className="mt-8 flex items-center justify-between gap-3 border-t border-white/8 pt-6">
               {form.step > 1 ? (
@@ -156,7 +162,10 @@ export function OnboardingContainer({
                 >
                   {form.submitting ? (
                     <>
-                      <LoaderCircle className="animate-spin" /> Montando seu plano...
+                      <span className="plan-loading-spinner inline-flex size-4" aria-hidden="true">
+                        <LoaderCircle className="size-4" />
+                      </span>
+                      Montando seu plano...
                     </>
                   ) : (
                     <>
