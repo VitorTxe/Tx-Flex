@@ -55,7 +55,7 @@ export function AdminStudentCard({ student, isSelected, onSelect }: AdminStudent
           )}
           {student.temSolicitacaoAvaliacao && (
             <span className="rounded-full bg-primary/20 px-2 py-0.5 text-[10px] font-bold text-primary flex items-center gap-1">
-              <CalendarCheck className="size-2.5" /> Call
+              <CalendarCheck className="size-2.5" /> Avaliação
             </span>
           )}
           {hasUnread && (

@@ -28,13 +28,13 @@ export interface Workout {
 }
 
 export const ZONE_META: ZoneMeta[] = [
-  { key: "Z1", name: "Regenerativo", short: "Recuperação", color: "#b7f5cf" },
-  { key: "Z2", name: "Rodagem / Base", short: "Base aeróbia", color: "#a6e8ff" },
-  { key: "Z3", name: "Aeróbio Moderado", short: "Resistência", color: "#d6dcff" },
-  { key: "Z4", name: "Pace de Prova", short: "Ritmo alvo", color: "#FFD700" },
-  { key: "Z5", name: "Limiar Anaeróbio", short: "Limiar", color: "#ffbc80" },
-  { key: "Z6", name: "VO₂ Máx / Tiros", short: "Intensidade", color: "#ff8d86" },
-  { key: "Z7", name: "Potência Máxima", short: "Velocidade", color: "#f5a7ff" },
+  { key: "Z1", name: "Regenerativo", short: "Recuperação", color: "var(--zone-1)" },
+  { key: "Z2", name: "Rodagem / Base", short: "Base aeróbia", color: "var(--zone-2)" },
+  { key: "Z3", name: "Aeróbio Moderado", short: "Resistência", color: "var(--zone-3)" },
+  { key: "Z4", name: "Pace de Prova", short: "Ritmo alvo", color: "var(--zone-4)" },
+  { key: "Z5", name: "Limiar Anaeróbio", short: "Limiar", color: "var(--zone-5)" },
+  { key: "Z6", name: "VO₂ Máx / Tiros", short: "Intensidade", color: "var(--zone-6)" },
+  { key: "Z7", name: "Potência Máxima", short: "Velocidade", color: "var(--zone-7)" },
 ];
 
 export const VDOT_ROWS: VdotRow[] = [

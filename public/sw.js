@@ -1,5 +1,5 @@
-const CACHE = "vida-ativa-flex-v2";
-const CORE = ["/", "/manifest.webmanifest?v=2", "/favicon.svg?v=2", "/icon-192.png?v=2", "/icon-512.png?v=2"];
+const CACHE = "tx-flex-v4";
+const CORE = ["/", "/manifest.webmanifest?v=4", "/favicon.svg?v=4", "/icon-192.png?v=4", "/icon-512.png?v=4"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));

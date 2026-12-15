@@ -32,7 +32,7 @@ export function AdminCompletedTrainingsList({
           className="flex items-center justify-between rounded-xl border border-border bg-card p-3 text-xs transition-colors hover:border-primary/30"
         >
           <div className="flex items-center gap-3">
-            <span className="grid size-8 place-items-center rounded-lg bg-emerald-500/10 text-emerald-500">
+            <span className="grid size-8 place-items-center rounded-lg bg-primary/10 text-primary">
               <CheckCircle2 className="size-4" />
             </span>
             <div>

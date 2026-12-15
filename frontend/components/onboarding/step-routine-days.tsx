@@ -24,7 +24,7 @@ export function StepRoutineDays({
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs font-black uppercase tracking-[0.2em] text-[#FFD700]">Passo 4 de 6</p>
+        <p className="text-xs font-black uppercase tracking-[0.2em] text-primary">Passo 4 de 6</p>
         <h2 className="mt-2 text-2xl font-black tracking-[-0.04em]">Em quais dias você tem mais tempo livre?</h2>
         <p className="mt-1 text-sm text-white/50">Toque para selecionar os dias mais convenientes para sua rotina.</p>
       </div>
@@ -39,8 +39,8 @@ export function StepRoutineDays({
               onClick={() => onToggleDay(day.id)}
               className={`flex items-center justify-between rounded-xl border p-3.5 text-left transition ${
                 isSelected
-                  ? "border-[#FFD700] bg-[#FFD700]/10 text-white"
-                  : "border-white/8 bg-[#181818] text-white/60 hover:border-white/20"
+                  ? "border-primary bg-primary/10 text-white"
+                  : "border-white/8 bg-card text-white/60 hover:border-white/20"
               }`}
             >
               <div>
@@ -49,7 +49,7 @@ export function StepRoutineDays({
               </div>
               <div
                 className={`grid size-6 place-items-center rounded-lg border ${
-                  isSelected ? "border-[#FFD700] bg-[#FFD700] text-black" : "border-white/15"
+                  isSelected ? "border-primary bg-primary text-black" : "border-white/15"
                 }`}
               >
                 {isSelected && <Check className="size-3.5 stroke-[3]" />}
@@ -59,13 +59,13 @@ export function StepRoutineDays({
         })}
       </div>
 
-      <div className="rounded-2xl border border-[#FFD700]/20 bg-[#FFD700]/[0.06] p-4 text-xs leading-6 text-white/60">
-        <div className="flex items-center gap-2 font-bold text-[#FFD700]">
+      <div className="rounded-2xl border border-primary/20 bg-primary/[0.06] p-4 text-xs leading-6 text-white/60">
+        <div className="flex items-center gap-2 font-bold text-primary">
           <Sparkles className="size-4" />
           Nota da metodologia FLEX:
         </div>
         <p className="mt-1">
-          Isso serve apenas para organizarmos a sua visualização, mas lembre-se: no <strong>VIDA ATIVA - FLEX</strong>{" "}
+          Isso serve apenas para organizarmos a sua visualização, mas lembre-se: no <strong>Tx Flex</strong>{" "}
           você pode inverter ou ajustar os dias sempre que sua rotina mudar!
         </p>
       </div>

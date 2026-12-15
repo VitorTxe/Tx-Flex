@@ -10,11 +10,11 @@ export default function PlanosPage(): React.JSX.Element {
   return (
     <main className="min-h-screen bg-background text-foreground">
       <header className="border-b border-border bg-card/40 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-4 sm:px-9 lg:px-14">
+        <div className="mx-auto flex max-w-360 items-center justify-between px-5 py-4 sm:px-9 lg:px-14">
           <Link href="/" className="flex items-center gap-2.5">
-            <Image src="/logo-symbol.svg" alt="Vida Ativa FLEX" width={32} height={32} priority />
+            <Image src="/logo-symbol.svg?v=4" alt="Tx Flex" width={32} height={32} priority />
             <span className="text-xs font-black tracking-tight text-foreground">
-              VIDA ATIVA <span className="text-primary">FLEX</span>
+              Tx <span className="text-primary">Flex</span>
             </span>
           </Link>
           <Link
@@ -29,7 +29,7 @@ export default function PlanosPage(): React.JSX.Element {
       <PricingSection />
 
       <footer className="border-t border-border py-8 text-center text-xs text-muted-foreground">
-        <p>© {new Date().getFullYear()} Vida Ativa FLEX · Todos os direitos reservados.</p>
+        <p>© {new Date().getFullYear()} Tx Flex · Todos os direitos reservados.</p>
       </footer>
     </main>
   );

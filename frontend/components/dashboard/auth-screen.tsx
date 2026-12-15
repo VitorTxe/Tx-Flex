@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { ArrowRight, Eye, EyeOff, LoaderCircle, LockKeyhole, UserPlus } from "lucide-react";
 import { Button } from "@/frontend/components/ui/button";
 import { Card, CardContent } from "@/frontend/components/ui/card";
@@ -12,7 +12,12 @@ interface AuthScreenProps {
 }
 
 export function AuthScreen({ onAuthenticated }: AuthScreenProps): React.JSX.Element {
-  const [mode, setMode] = useState<"login" | "register" | "forgot">("login");
+  const [mode, setMode] = useState<"login" | "register" | "forgot">(() => {
+    if (typeof window === "undefined") return "login";
+    const urlMode = new URLSearchParams(window.location.search).get("mode");
+    if (urlMode === "register" || urlMode === "forgot") return urlMode;
+    return "login";
+  });
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -22,14 +27,6 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps): React.JSX.Elem
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  useEffect(() => {
-    const urlMode = new URLSearchParams(window.location.search).get("mode");
-    if (urlMode === "register") {
-      setMode("register");
-    } else if (urlMode === "forgot") {
-      setMode("forgot");
-    }
-  }, []);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -69,25 +66,25 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps): React.JSX.Elem
   }
 
   return (
-    <main className="grid min-h-screen bg-[#101010] text-white lg:grid-cols-[1fr_1fr]">
+    <main className="grid min-h-screen bg-background text-white lg:grid-cols-[1fr_1fr]">
       <section className="relative hidden overflow-hidden border-r border-white/8 p-12 lg:flex lg:flex-col">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,215,0,.18),transparent_36%),linear-gradient(145deg,#181818,#0d0d0d)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(1,227,253,.18),transparent_36%),linear-gradient(145deg,var(--card),var(--background))]" />
         <div className="relative"><Brand /></div>
         <div className="relative mt-auto max-w-xl">
-          <p className="text-xs font-black uppercase tracking-[0.22em] text-[#FFD700]">Assessoria sem agenda engessada</p>
+          <p className="text-xs font-black uppercase tracking-[0.22em] text-primary">Assessoria sem agenda engessada</p>
           <h1 className="mt-5 text-6xl font-black leading-[.95] tracking-[-0.07em]">Corra no seu ritmo. Evolua com método.</h1>
           <p className="mt-6 max-w-lg text-lg leading-8 text-white/50">Três sessões flexíveis por semana, zonas personalizadas e autonomia para encaixar o treino na vida real.</p>
         </div>
       </section>
       <section className="flex items-center justify-center p-5 sm:p-10">
-        <Card className="w-full max-w-md border-white/8 bg-[#191919] py-0 shadow-2xl">
+        <Card className="w-full max-w-md border-white/8 bg-card py-0 shadow-2xl">
           <CardContent className="p-6 sm:p-8">
             <div className="lg:hidden mb-6"><Brand /></div>
             {mode === "forgot" ? (
               <AuthForgotPasswordCard onBackToLogin={() => changeMode("login")} />
             ) : (
               <>
-            <p className="mt-10 text-xs font-black uppercase tracking-[0.18em] text-[#FFD700] lg:mt-0">{mode === "login" ? "Bem-vindo de volta" : "Comece na FLEX"}</p>
+            <p className="mt-10 text-xs font-black uppercase tracking-[0.18em] text-primary lg:mt-0">{mode === "login" ? "Bem-vindo de volta" : "Comece na FLEX"}</p>
             <h2 className="mt-3 text-3xl font-black tracking-[-0.05em]">{mode === "login" ? "Entre para treinar" : "Crie sua conta"}</h2>
             <p className="mt-2 text-sm leading-6 text-white/45">{mode === "login" ? "Use seu e-mail e senha para continuar." : "Informe seus dados para acessar seu plano."}</p>
             <form onSubmit={submit} className="mt-8 space-y-4">
@@ -133,7 +130,7 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps): React.JSX.Elem
                   <button
                     type="button"
                     onClick={() => changeMode("forgot")}
-                    className="text-xs font-semibold text-white/50 transition hover:text-[#FFD700]"
+                    className="text-xs font-semibold text-white/50 transition hover:text-primary"
                   >
                     Esqueci minha senha
                   </button>
@@ -169,11 +166,11 @@ export function AuthScreen({ onAuthenticated }: AuthScreenProps): React.JSX.Elem
               )}
 
               {error && <p className="rounded-xl border border-red-400/20 bg-red-400/10 px-4 py-3 text-sm text-red-200" role="alert">{error}</p>}
-              <Button type="submit" disabled={submitting} className="h-12 w-full rounded-xl bg-[#FFD700] font-extrabold text-black hover:bg-[#ffe13d]">
+              <Button type="submit" disabled={submitting} className="h-12 w-full rounded-xl bg-primary font-extrabold text-black hover:bg-primary-hover">
                 {submitting ? <><LoaderCircle className="animate-spin" /> Aguarde</> : mode === "login" ? <>Entrar na FLEX <ArrowRight /></> : <>Criar minha conta <UserPlus /></>}
               </Button>
             </form>
-            <button type="button" onClick={() => changeMode(mode === "login" ? "register" : "login")} className="mt-5 w-full text-center text-sm font-semibold text-white/55 transition hover:text-[#FFD700]">
+            <button type="button" onClick={() => changeMode(mode === "login" ? "register" : "login")} className="mt-5 w-full text-center text-sm font-semibold text-white/55 transition hover:text-primary">
               {mode === "login" ? "Ainda não tem conta? Cadastre-se" : "Já tem uma conta? Entrar"}
             </button>
             </>

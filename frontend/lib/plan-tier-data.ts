@@ -49,7 +49,7 @@ export const FEATURE_GATE_CONFIG: Record<PlanFeatureKey, FeatureGateInfo> = {
   },
   canScheduleCycleCall: {
     key: "canScheduleCycleCall",
-    title: "Call 1-a-1 de Avaliação de Ciclo",
+    title: "Avaliação 1-a-1 de Ciclo",
     description: "Agende uma sessão individual em vídeo com o professor a cada 4 semanas para revisar métricas e planejar seu próximo ciclo.",
     minimumTier: "pro",
     minimumTierLabel: "Plano Anual (Pro Acompanhado)",

@@ -15,8 +15,8 @@ const EMPTY_STRAVA_STATUS: StravaConnectionStatus = {
 export function useDashboardState() {
   const [view, setView] = useState<View>("home");
   const [goal, setGoal] = useState<Goal>("10k");
-  const [minutes, setMinutes] = useState(14);
-  const [seconds, setSeconds] = useState(28);
+  const [minutes, setMinutes] = useState<number | "">(14);
+  const [seconds, setSeconds] = useState<number | "">(28);
   const [result, setResult] = useState<VdotRow>(VDOT_ROWS[4]);
   const [week, setWeek] = useState(2);
   const [completions, setCompletions] = useState<TrainingCompletion[]>([]);
@@ -200,6 +200,10 @@ export function useDashboardState() {
 
   const calculate = useCallback(
     (nextMinutes = minutes, nextSeconds = seconds): VdotRow | null => {
+      if (nextMinutes === "" || nextSeconds === "") {
+        setMessage("Preencha minutos e segundos para calcular as zonas.");
+        return null;
+      }
       const normalizedSeconds = Math.max(0, Math.min(59, nextSeconds));
       const match = findVdot(nextMinutes * 60 + normalizedSeconds);
       setSeconds(normalizedSeconds);

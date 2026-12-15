@@ -43,7 +43,7 @@ export function ProfileSubscriptionCard({
     } catch {
       return subscription.proximaCobranca;
     }
-  }, [subscription?.proximaCobranca]);
+  }, [subscription]);
 
   return (
     <Card className="border-primary/20 bg-primary/5 py-0 shadow-none">
@@ -57,7 +57,7 @@ export function ProfileSubscriptionCard({
               <p className="font-black text-foreground">{planName}</p>
               <span className={`rounded-full px-2 py-0.5 text-[10px] font-black ${
                 status === "active"
-                  ? "bg-emerald-500/15 text-emerald-500"
+                  ? "bg-primary/15 text-primary"
                   : "bg-destructive/15 text-destructive"
               }`}>
                 {statusLabel}
@@ -85,13 +85,13 @@ export function ProfileSubscriptionCard({
           >
             <a href="/planos">Ver Planos</a>
           </Button>
-          <Button
+          {onOpenSupport && <Button
             onClick={onOpenSupport}
             variant="ghost"
             className="justify-start text-primary hover:bg-primary/10 hover:text-primary"
           >
-            <Headphones /> Falar com suporte
-          </Button>
+            <Headphones /> Tirar dúvidas com o professor
+          </Button>}
         </div>
       </CardContent>
     </Card>

@@ -87,10 +87,10 @@ export function StravaActivityDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[88vh] overflow-hidden border-white/10 bg-[#151515] p-0 text-white sm:max-w-2xl">
+      <DialogContent className="max-h-[88vh] overflow-hidden border-white/10 bg-muted p-0 text-white sm:max-w-2xl">
         <DialogHeader className="border-b border-white/8 p-6 pr-12">
           <DialogTitle className="flex items-center gap-3 text-xl font-black">
-            <span className="grid size-10 place-items-center rounded-xl bg-[#FC5200] text-white">
+            <span className="grid size-10 place-items-center rounded-xl bg-strava text-white">
               <Activity className="size-5" />
             </span>
             Escolha uma corrida
@@ -126,7 +126,7 @@ export function StravaActivityDialog({
           {!loading && !error && activities.length > 0 && (
             <div className="space-y-3">
               {activities.map((activity) => (
-                <article key={activity.id} className="rounded-2xl border border-white/8 bg-white/[0.03] p-4 transition hover:border-[#FC5200]/45">
+                <article key={activity.id} className="rounded-2xl border border-white/8 bg-white/[0.03] p-4 transition hover:border-strava/45">
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0">
                       <p className="truncate font-black">{activity.name}</p>
@@ -142,14 +142,14 @@ export function StravaActivityDialog({
                         href={activity.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex h-10 items-center gap-2 rounded-xl px-3 text-xs font-bold text-[#FC5200] hover:bg-[#FC5200]/10"
+                        className="inline-flex h-10 items-center gap-2 rounded-xl px-3 text-xs font-bold text-strava hover:bg-strava/10"
                       >
                         View on Strava <ExternalLink className="size-3.5" />
                       </a>
                       <Button
                         onClick={() => void linkActivity(activity.id)}
                         disabled={Boolean(linkingId)}
-                        className="h-10 rounded-xl bg-[#FC5200] font-black text-white hover:bg-[#e54a00]"
+                        className="h-10 rounded-xl bg-strava font-black text-white hover:bg-primary-hover"
                       >
                         {linkingId === activity.id ? <LoaderCircle className="animate-spin" /> : "Vincular"}
                       </Button>

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getCurrentUser } from "@/backend/services/auth.service";
+import { getUserKiwifySubscription } from "@/backend/services/kiwify.service";
+import { resolvePlanTier } from "@/frontend/lib/plan-tier-data";
 import {
   createNewMessage,
   listStudentMessages,
@@ -56,6 +58,22 @@ export async function POST(request: Request) {
   }
 
   const isTeacher = identity.role === "professor";
+
+  // Alunos sem plano ou com plano mensal não podem enviar mensagens para o treinador
+  if (!isTeacher) {
+    const subscription = await getUserKiwifySubscription(identity.idAluno);
+    const tier = resolvePlanTier(subscription, identity.role);
+    if (tier === "autonomia") {
+      return NextResponse.json(
+        {
+          error:
+            "O envio de mensagens para o treinador é exclusivo para alunos dos planos Semestral e Anual.",
+        },
+        { status: 403 }
+      );
+    }
+  }
+
   const targetAlunoId = isTeacher && parsed.data.alunoId ? parsed.data.alunoId : identity.idAluno;
   const remetente: MessageSender = isTeacher ? "professor" : "aluno";
   const tipo: MessageType = parsed.data.tipo;

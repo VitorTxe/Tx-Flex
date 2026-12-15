@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 import { Button } from "@/frontend/components/ui/button";
 import { Card, CardContent } from "@/frontend/components/ui/card";
@@ -12,6 +13,7 @@ interface PricingCardProps {
 }
 
 export function PricingCard({ plan, onSelectPlan }: PricingCardProps): React.JSX.Element {
+  const router = useRouter();
   const isAnnual = plan.highlighted;
 
   const handleCtaClick = () => {
@@ -23,7 +25,7 @@ export function PricingCard({ plan, onSelectPlan }: PricingCardProps): React.JSX
       onSelectPlan(plan.id);
       return;
     }
-    window.location.assign(`/?mode=register&plan=${encodeURIComponent(plan.id)}`);
+    router.push(`/?mode=register&plan=${encodeURIComponent(plan.id)}`);
   };
 
   return (
@@ -72,16 +74,6 @@ export function PricingCard({ plan, onSelectPlan }: PricingCardProps): React.JSX
               </span>
               <span className="text-sm font-bold text-muted-foreground">{plan.billingPeriod}</span>
             </div>
-
-            <p className="mt-2 text-xs font-medium leading-relaxed text-muted-foreground sm:text-sm">
-              {plan.totalText}
-            </p>
-
-            {plan.helperText && (
-              <div className="mt-3 inline-block rounded-lg bg-primary/10 px-3 py-1.5 text-xs font-bold text-primary">
-                {plan.helperText}
-              </div>
-            )}
           </div>
 
           {plan.features && plan.features.length > 0 && (
@@ -115,7 +107,7 @@ export function PricingCard({ plan, onSelectPlan }: PricingCardProps): React.JSX
                 : "border border-border bg-secondary text-secondary-foreground hover:bg-muted"
             }`}
           >
-            <span>{plan.ctaText}</span>
+            <span>{plan.ctaText ?? "Assinar Agora"}</span>
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
           </Button>
         </div>

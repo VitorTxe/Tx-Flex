@@ -31,7 +31,7 @@ export function OnboardingContainer({
   const progressPercent = Math.round((form.step / 6) * 100);
 
   return (
-    <main className="min-h-screen bg-[#101010] px-4 py-6 text-white sm:px-8 sm:py-10">
+    <main className="min-h-screen bg-background px-4 py-6 text-white sm:px-8 sm:py-10">
       <div className="mx-auto max-w-4xl">
         <header className="flex items-center justify-between gap-4">
           <Brand />
@@ -49,18 +49,18 @@ export function OnboardingContainer({
         <div className="mt-8">
           <div className="flex items-center justify-between text-xs font-bold text-white/40">
             <span>Olá, {firstName}! Personalizando seu método</span>
-            <span className="text-[#FFD700]">{form.step} de 6 ({progressPercent}%)</span>
+            <span className="text-primary">{form.step} de 6 ({progressPercent}%)</span>
           </div>
           <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
             <div
-              className="h-full rounded-full bg-[#FFD700] transition-all duration-300"
+              className="h-full rounded-full bg-primary transition-all duration-300"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
         </div>
 
         {/* Card Central com a Etapa Atual */}
-        <Card className="mt-6 border-white/8 bg-[#191919] py-0 shadow-2xl">
+        <Card className="mt-6 border-white/8 bg-card py-0 shadow-2xl">
           <CardContent className="p-6 sm:p-8">
             {form.step === 1 && (
               <StepExperience
@@ -143,7 +143,7 @@ export function OnboardingContainer({
                 <Button
                   type="button"
                   onClick={form.nextStep}
-                  className="h-12 rounded-xl bg-[#FFD700] px-6 font-extrabold text-black hover:bg-[#ffe13d]"
+                  className="h-12 rounded-xl bg-primary px-6 font-extrabold text-black hover:bg-primary-hover"
                 >
                   Avançar <ArrowRight />
                 </Button>
@@ -152,7 +152,7 @@ export function OnboardingContainer({
                   type="button"
                   onClick={() => void form.submit()}
                   disabled={form.submitting}
-                  className="h-12 rounded-xl bg-[#FFD700] px-6 font-extrabold text-black hover:bg-[#ffe13d]"
+                  className="h-12 rounded-xl bg-primary px-6 font-extrabold text-black hover:bg-primary-hover"
                 >
                   {form.submitting ? (
                     <>

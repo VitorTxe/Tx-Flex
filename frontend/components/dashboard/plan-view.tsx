@@ -185,7 +185,7 @@ function GeneratedWorkoutCard({
 }): React.JSX.Element {
   const done = Boolean(completion);
   return (
-    <Card className={`min-h-[390px] overflow-hidden border-border py-0 shadow-none ${done ? "bg-card/75 opacity-80" : "bg-card"}`}>
+    <Card className={`min-h-97.5 overflow-hidden border-border py-0 shadow-none ${done ? "bg-card/75 opacity-80" : "bg-card"}`}>
       <CardContent className="flex h-full flex-col p-6">
         <div className="flex items-start justify-between">
           <span className="grid size-11 place-items-center rounded-xl bg-primary/10 text-primary">
@@ -248,7 +248,7 @@ function WorkoutCard({
 }): React.JSX.Element {
   const done = Boolean(completion);
   return (
-    <Card className={`min-h-[460px] overflow-hidden border-border py-0 shadow-none ${done ? "bg-card/75 opacity-80" : "bg-card"}`}>
+    <Card className={`min-h-115 overflow-hidden border-border py-0 shadow-none ${done ? "bg-card/75 opacity-80" : "bg-card"}`}>
       <CardContent className="flex h-full flex-col p-6">
         <div className="flex items-start justify-between">
           <span className="text-4xl">{workout.icon}</span>

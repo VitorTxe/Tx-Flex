@@ -27,8 +27,8 @@ export function DashboardHeader({
   onToggleRole,
 }: DashboardHeaderProps): React.JSX.Element {
   return (
-    <header className="flex items-center justify-between gap-4">
-      <div className="flex min-w-0 items-center gap-3">
+    <header className="flex items-center justify-between gap-3 sm:gap-4">
+      <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
         <button
           onClick={onOpenMenu}
           className="grid size-11 shrink-0 place-items-center rounded-xl border border-border bg-card text-foreground lg:hidden"
@@ -36,15 +36,17 @@ export function DashboardHeader({
         >
           <Menu className="size-5" />
         </button>
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">{title.eyebrow}</p>
-          <h1 className="mt-1 truncate text-xl font-black tracking-[-0.035em] sm:text-2xl text-foreground">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[11px] font-bold uppercase tracking-[0.16em] text-primary sm:text-xs">
+            {title.eyebrow}
+          </p>
+          <h1 className="mt-0.5 truncate text-lg font-black tracking-[-0.035em] text-foreground sm:text-2xl">
             {title.title}
           </h1>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 sm:gap-3">
+      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
         {onToggleRole && userRole === "professor" && (
           <button
             onClick={onToggleRole}

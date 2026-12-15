@@ -17,11 +17,8 @@ export function PricingSection({
 }: PricingSectionProps): React.JSX.Element {
   return (
     <section id={id} className={`relative py-20 sm:py-28 ${className}`}>
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-9 lg:px-14">
+      <div className="mx-auto max-w-360 px-5 sm:px-9 lg:px-14">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3.5 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-primary">
-            Investimento na sua evolução
-          </div>
           <h2 className="mt-5 text-3xl font-black uppercase tracking-tight text-foreground sm:text-5xl lg:text-6xl">
             Planos feitos para o <span className="text-primary">seu ritmo.</span>
           </h2>

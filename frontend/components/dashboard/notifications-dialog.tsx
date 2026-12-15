@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Bell, LoaderCircle, Send } from "lucide-react";
+import { Bell, LoaderCircle, Lock, Send, Sparkles } from "lucide-react";
 import { Button } from "@/frontend/components/ui/button";
 import {
   Dialog,
@@ -20,6 +20,8 @@ interface NotificationsDialogProps {
   sending: boolean;
   error: string | null;
   onSendMessage: (conteudo: string, tipo: MessageType) => Promise<boolean>;
+  canMessageCoach?: boolean;
+  onRequestUpgrade?: () => void;
 }
 
 export function NotificationsDialog({
@@ -30,9 +32,11 @@ export function NotificationsDialog({
   sending,
   error,
   onSendMessage,
+  canMessageCoach = true,
+  onRequestUpgrade,
 }: NotificationsDialogProps): React.JSX.Element {
   const [text, setText] = useState("");
-  const [tipo, setTipo] = useState<MessageType>("duvida");
+  const tipo: MessageType = "duvida";
 
   async function handleSend(e: React.FormEvent) {
     e.preventDefault();
@@ -68,7 +72,11 @@ export function NotificationsDialog({
           {!loading && messages.length === 0 && (
             <div className="rounded-xl border border-border bg-muted/40 p-5 text-center text-xs text-muted-foreground">
               <p className="font-semibold text-foreground">Nenhuma mensagem ainda.</p>
-              <p className="mt-1">Envie sua dúvida para o treinador abaixo!</p>
+              <p className="mt-1">
+                {canMessageCoach
+                  ? "Envie sua dúvida para o treinador abaixo!"
+                  : "Faça upgrade para os planos Semestral ou Anual para enviar dúvidas diretamente ao treinador."}
+              </p>
             </div>
           )}
 
@@ -111,24 +119,55 @@ export function NotificationsDialog({
           </div>
         )}
 
-        <form onSubmit={handleSend} className="border-t border-border p-4 bg-muted/20">
-          <div className="flex gap-2">
-            <input
-              type="text"
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              placeholder="Escreva sua dúvida sobre o treino aqui..."
-              className="flex-1 rounded-xl border border-border bg-input px-3.5 py-2.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-            />
-            <Button
-              type="submit"
-              disabled={!text.trim() || sending}
-              className="h-10 px-4 rounded-xl bg-primary text-primary-foreground font-black hover:opacity-90"
-            >
-              {sending ? <LoaderCircle className="size-4 animate-spin" /> : <Send className="size-4" />}
-            </Button>
+        {!canMessageCoach ? (
+          <div className="border-t border-border bg-muted/30 p-4">
+            <div className="flex flex-col items-center justify-between gap-3 rounded-xl border border-dashed border-primary/30 bg-primary/5 p-3.5 text-center sm:flex-row sm:text-left">
+              <div className="flex items-center gap-3">
+                <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
+                  <Lock className="size-4" />
+                </div>
+                <div>
+                  <p className="text-xs font-bold text-foreground flex items-center justify-center sm:justify-start gap-1.5">
+                    Contato com Treinador Bloqueado
+                  </p>
+                  <p className="text-[11px] text-muted-foreground">
+                    Exclusivo para assinantes dos planos <span className="font-bold text-foreground">Semestral</span> e <span className="font-bold text-foreground">Anual</span>.
+                  </p>
+                </div>
+              </div>
+              <Button
+                type="button"
+                onClick={() => {
+                  onOpenChange(false);
+                  onRequestUpgrade?.();
+                }}
+                className="h-9 w-full sm:w-auto px-4 rounded-xl bg-primary text-xs font-black text-primary-foreground hover:opacity-90 inline-flex items-center gap-1.5"
+              >
+                <Sparkles className="size-3.5" />
+                Fazer Upgrade
+              </Button>
+            </div>
           </div>
-        </form>
+        ) : (
+          <form onSubmit={handleSend} className="border-t border-border p-4 bg-muted/20">
+            <div className="flex gap-2">
+              <input
+                type="text"
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                placeholder="Escreva sua dúvida sobre o treino aqui..."
+                className="flex-1 rounded-xl border border-border bg-input px-3.5 py-2.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
+              />
+              <Button
+                type="submit"
+                disabled={!text.trim() || sending}
+                className="h-10 px-4 rounded-xl bg-primary text-primary-foreground font-black hover:opacity-90"
+              >
+                {sending ? <LoaderCircle className="size-4 animate-spin" /> : <Send className="size-4" />}
+              </Button>
+            </div>
+          </form>
+        )}
       </DialogContent>
     </Dialog>
   );

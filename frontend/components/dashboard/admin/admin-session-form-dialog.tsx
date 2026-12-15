@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -27,7 +28,7 @@ export function AdminSessionFormDialog({
 }: AdminSessionFormDialogProps): React.JSX.Element | null {
   const [titulo, setTitulo] = useState("");
   const [tipo, setTipo] = useState("");
-  const [duracaoMinutos, setDuracaoMinutos] = useState(45);
+  const [duracaoMinutos, setDuracaoMinutos] = useState<number | "">(45);
   const [intensidade, setIntensidade] = useState("");
   const [diaSugerido, setDiaSugerido] = useState("");
   const [terrenoSugerido, setTerrenoSugerido] = useState("");
@@ -60,6 +61,11 @@ export function AdminSessionFormDialog({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+
+    if (duracaoMinutos === "") {
+      setErrorMsg("Informe a duração do treino.");
+      return;
+    }
 
     if (titulo.trim().length < 2) {
       setErrorMsg("O título do treino deve conter no mínimo 2 caracteres.");
@@ -149,7 +155,7 @@ export function AdminSessionFormDialog({
                 min={5}
                 max={300}
                 value={duracaoMinutos}
-                onChange={(e) => setDuracaoMinutos(Number(e.target.value))}
+                onChange={(e) => setDuracaoMinutos(e.target.value === "" ? "" : Number(e.target.value))}
                 required
                 disabled={loading}
                 className="text-xs"

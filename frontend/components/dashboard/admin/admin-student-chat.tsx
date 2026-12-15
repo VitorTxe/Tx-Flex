@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { LoaderCircle, MessageSquare, Send } from "lucide-react";
 import { Button } from "@/frontend/components/ui/button";
 import type { MessageItem } from "@/frontend/types/messages.types";
@@ -18,30 +18,40 @@ export function AdminStudentChat({ idAluno, alunoNome, onMessageSent }: AdminStu
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
 
-  const loadMessages = async () => {
+  const onMessageSentRef = React.useRef(onMessageSent);
+  useEffect(() => {
+    onMessageSentRef.current = onMessageSent;
+  }, [onMessageSent]);
+
+  const loadMessages = useCallback(async () => {
     try {
       const res = await fetch(`/api/messages?alunoId=${idAluno}`);
       if (!res.ok) throw new Error("Falha ao carregar conversa.");
       const data = (await res.json()) as { messages: MessageItem[] };
-      setMessages(data.messages || []);
-      // Marca como lidas pelo professor
-      await fetch(`/api/messages/unread?alunoId=${idAluno}`, { method: "PATCH" });
-      if (typeof window !== "undefined") {
-        window.dispatchEvent(new CustomEvent("messages:updated"));
+      const list = data.messages || [];
+      setMessages(list);
+
+      // Marca como lidas apenas se houver mensagens do aluno pendentes
+      const hasUnread = list.some((m) => m.remetente === "aluno" && !m.lida);
+      if (hasUnread) {
+        await fetch(`/api/messages/unread?alunoId=${idAluno}`, { method: "PATCH" });
+        if (typeof window !== "undefined") {
+          window.dispatchEvent(new CustomEvent("messages:updated"));
+        }
       }
-      onMessageSent?.();
     } catch (err: unknown) {
       console.error("Erro ao carregar mensagens com aluno:", err);
       setError("Não foi possível carregar o chat.");
     } finally {
       setLoading(false);
     }
-  };
+  }, [idAluno]);
 
   useEffect(() => {
     setLoading(true);
+    setError(null);
     void loadMessages();
-  }, [idAluno]);
+  }, [loadMessages]);
 
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -60,7 +70,7 @@ export function AdminStudentChat({ idAluno, alunoNome, onMessageSent }: AdminStu
       if (typeof window !== "undefined") {
         window.dispatchEvent(new CustomEvent("messages:updated"));
       }
-      onMessageSent?.();
+      onMessageSentRef.current?.();
     } catch (err: unknown) {
       console.error("Erro ao enviar mensagem:", err);
       setError("Falha ao enviar resposta.");
@@ -97,7 +107,7 @@ export function AdminStudentChat({ idAluno, alunoNome, onMessageSent }: AdminStu
             >
               <div className="flex items-center justify-between gap-2 mb-1 text-[10px] font-bold opacity-80">
                 <span>{msg.remetente === "professor" ? "Você (Professor)" : alunoNome}</span>
-                {msg.tipo === "avaliacao" && <span className="underline">Solicitação de Call</span>}
+                {msg.tipo === "avaliacao" && <span className="underline">Solicitação de Avaliação</span>}
               </div>
               <p className="whitespace-pre-wrap leading-relaxed">{msg.conteudo}</p>
             </div>

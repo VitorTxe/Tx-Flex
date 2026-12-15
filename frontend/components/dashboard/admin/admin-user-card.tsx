@@ -47,7 +47,7 @@ export function AdminUserCard({
               {isProfessor ? "Professor (Admin)" : "Aluno"}
             </span>
             <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-black ${
-              isAtivo ? "bg-emerald-500/10 text-emerald-500" : "bg-destructive/15 text-destructive"
+              isAtivo ? "bg-primary/10 text-primary" : "bg-destructive/15 text-destructive"
             }`}>
               {isAtivo ? <CheckCircle2 className="size-2.5" /> : <XCircle className="size-2.5" />}
               {isAtivo ? "Ativo" : "Inativo"}
@@ -100,7 +100,7 @@ export function AdminUserCard({
           className={`flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition disabled:opacity-40 ${
             isAtivo
               ? "border-destructive/30 bg-destructive/10 text-destructive hover:bg-destructive/20"
-              : "border-emerald-500/30 bg-emerald-500/10 text-emerald-500 hover:bg-emerald-500/20"
+              : "border-primary/30 bg-primary/10 text-primary hover:bg-primary/20"
           }`}
           title={isSelf ? "Você não pode inativar seu próprio acesso" : undefined}
         >

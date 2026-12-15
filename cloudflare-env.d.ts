@@ -1,5 +1,9 @@
 declare namespace Cloudflare {
   interface Env {
+    BREVO_API_KEY?: string;
+    BREVO_FROM_EMAIL?: string;
+    BREVO_FROM_NAME?: string;
+    APP_URL?: string;
     DB?: D1Database;
     BUCKET?: R2Bucket;
     OPENAI_API_KEY?: string;

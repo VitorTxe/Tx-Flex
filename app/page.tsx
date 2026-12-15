@@ -24,7 +24,7 @@ import {
 import { useDashboardState } from "@/frontend/hooks/use-dashboard-state";
 import { useNotifications } from "@/frontend/hooks/use-notifications";
 import { useFeatureAccess } from "@/frontend/hooks/use-feature-access";
-import type { View } from "@/frontend/types/dashboard.types";
+import type { PageTitleMeta, View } from "@/frontend/types/dashboard.types";
 
 export default function VidaAtivaFlex(): React.JSX.Element {
   const {
@@ -101,13 +101,17 @@ export default function VidaAtivaFlex(): React.JSX.Element {
     sendMessage: sendNotificationMessage,
   } = useNotifications(notificationsOpen);
 
-  useEffect(() => {
-    if (authStatus === "authenticated" && view === "admin" && !isProfessor) {
-      setView("home");
-    }
-  }, [authStatus, view, isProfessor, setView]);
+  const [adminTab, setAdminTab] = useState<"trainings" | "users">("trainings");
 
-  const title = pageTitles[view];
+  const title = React.useMemo<PageTitleMeta>(() => {
+    if (view === "admin") {
+      return {
+        eyebrow: "Painel do Treinador",
+        title: adminTab === "trainings" ? "Gestão de Alunos & Treinos" : "Gestão de Acessos & Usuários",
+      };
+    }
+    return pageTitles[view];
+  }, [view, adminTab]);
 
   if (authStatus === "loading" || (authStatus === "authenticated" && ["idle", "loading"].includes(onboardingStatus))) {
     return <LoadingScreen />;
@@ -139,7 +143,7 @@ export default function VidaAtivaFlex(): React.JSX.Element {
 
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <div className="mx-auto flex min-h-screen max-w-[1540px]">
+      <div className="mx-auto flex min-h-screen max-w-385">
         <Sidebar view={view} goal={goal} onNavigate={handleNavigate} />
         <section className="min-w-0 flex-1 px-4 pb-28 pt-5 sm:px-7 lg:px-10 lg:pb-10">
           <DashboardHeader
@@ -161,9 +165,9 @@ export default function VidaAtivaFlex(): React.JSX.Element {
           />
 
           {stravaNotice && (
-            <div className="mt-5 flex items-center justify-between gap-4 rounded-xl border border-[#FC5200]/25 bg-[#FC5200]/10 px-4 py-3 text-sm text-white" role="status">
+            <div className="mt-5 flex items-center justify-between gap-4 rounded-xl border border-strava/25 bg-strava/10 px-4 py-3 text-sm text-white" role="status">
               <span>{stravaNotice}</span>
-              <button type="button" onClick={clearStravaNotice} className="shrink-0 text-xs font-black text-[#FC5200]">
+              <button type="button" onClick={clearStravaNotice} className="shrink-0 text-xs font-black text-strava">
                 Fechar
               </button>
             </div>
@@ -230,7 +234,11 @@ export default function VidaAtivaFlex(): React.JSX.Element {
               />
             )}
             {view === "admin" && isProfessor && (
-              <AdminDashboardView currentUserId={currentUser.idAluno} />
+              <AdminDashboardView
+                currentUserId={currentUser.idAluno}
+                activeTab={adminTab}
+                onTabChange={setAdminTab}
+              />
             )}
           </div>
         </section>
@@ -256,6 +264,8 @@ export default function VidaAtivaFlex(): React.JSX.Element {
         sending={sendingNotification}
         error={notificationsError}
         onSendMessage={sendNotificationMessage}
+        canMessageCoach={can("canMessageCoach")}
+        onRequestUpgrade={() => requestFeature("canMessageCoach")}
       />
 
       <UpgradePlanDialog

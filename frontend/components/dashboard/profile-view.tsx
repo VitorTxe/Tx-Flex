@@ -142,7 +142,7 @@ export function ProfileView({
 
         <ProfileSubscriptionCard
           subscription={userSubscription}
-          onOpenSupport={onOpenSupport}
+          onOpenSupport={user.role === "professor" ? undefined : onOpenSupport}
         />
 
         {onOpenAdmin && user.role === "professor" && (

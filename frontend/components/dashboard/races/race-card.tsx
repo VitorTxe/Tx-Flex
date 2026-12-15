@@ -28,12 +28,12 @@ function formatDate(isoString: string): string {
 
 export function RaceCard({ race, onDelete }: RaceCardProps): React.JSX.Element {
   return (
-    <article className="flex flex-col justify-between rounded-2xl border border-white/8 bg-[#1a1a1a] p-5 transition-colors hover:border-white/15">
+    <article className="flex flex-col justify-between rounded-2xl border border-white/8 bg-card p-5 transition-colors hover:border-white/15">
       <div>
         <div className="flex items-start justify-between gap-3">
           <div>
             <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-[#FFD700] px-2.5 py-0.5 text-[11px] font-black uppercase text-black">
+              <span className="rounded-full bg-primary px-2.5 py-0.5 text-[11px] font-black uppercase text-black">
                 {race.distanciaKm} KM
               </span>
               <span className="flex items-center gap-1 text-xs text-white/40">
@@ -57,22 +57,22 @@ export function RaceCard({ race, onDelete }: RaceCardProps): React.JSX.Element {
         <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-white/6 bg-black/30 p-3">
           <div>
             <span className="flex items-center gap-1 text-[11px] font-medium text-white/45">
-              <Timer className="size-3 text-[#FFD700]" /> Tempo Oficial
+              <Timer className="size-3 text-primary" /> Tempo Oficial
             </span>
             <p className="mt-0.5 text-base font-black text-white">{formatSeconds(race.tempoTotalSegundos)}</p>
           </div>
           <div>
             <span className="flex items-center gap-1 text-[11px] font-medium text-white/45">
-              <Gauge className="size-3 text-[#FFD700]" /> Pace Médio
+              <Gauge className="size-3 text-primary" /> Pace Médio
             </span>
-            <p className="mt-0.5 text-base font-black text-[#FFD700]">{race.paceMedio}</p>
+            <p className="mt-0.5 text-base font-black text-primary">{race.paceMedio}</p>
           </div>
         </div>
 
         {race.sensacaoEsforco && (
           <div className="mt-3 flex items-center gap-1.5 text-xs text-white/50">
             <span className="font-semibold text-white/70">Percepção de Esforço:</span>
-            <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-[#FFD700]">
+            <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-bold text-primary">
               {race.sensacaoEsforco}/10 RPE
             </span>
           </div>

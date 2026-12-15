@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from "react";
-import { Gauge, Plus, X } from "lucide-react";
+import { Gauge, X } from "lucide-react";
 import type { NewRacePayload } from "@/frontend/types/races.types";
 
 interface NewRaceDialogProps {
@@ -20,18 +20,19 @@ const QUICK_DISTANCES = [
 export function NewRaceDialog({ isOpen, onClose, onSubmit, submitting }: NewRaceDialogProps): React.JSX.Element | null {
   const [nomeProva, setNomeProva] = useState("");
   const [dataProva, setDataProva] = useState(() => new Date().toISOString().split("T")[0]);
-  const [distanciaKm, setDistanciaKm] = useState<number>(10);
-  const [horas, setHoras] = useState(0);
-  const [minutos, setMinutos] = useState(50);
-  const [segundos, setSegundos] = useState(0);
+  const [distanciaKm, setDistanciaKm] = useState<number | "">(10);
+  const [horas, setHoras] = useState<number | "">(0);
+  const [minutos, setMinutos] = useState<number | "">(50);
+  const [segundos, setSegundos] = useState<number | "">(0);
   const [sensacaoEsforco, setSensacaoEsforco] = useState<number>(8);
   const [comentarios, setComentarios] = useState("");
   const [formError, setFormError] = useState("");
 
   const calculatedPace = useMemo(() => {
-    const totalSec = horas * 3600 + minutos * 60 + segundos;
-    if (distanciaKm <= 0 || totalSec <= 0) return "--:--/km";
-    const secKm = totalSec / distanciaKm;
+    if ([distanciaKm, horas, minutos, segundos].includes("")) return "--:--/km";
+    const totalSec = Number(horas) * 3600 + Number(minutos) * 60 + Number(segundos);
+    if (Number(distanciaKm) <= 0 || totalSec <= 0) return "--:--/km";
+    const secKm = totalSec / Number(distanciaKm);
     const pMin = Math.floor(secKm / 60);
     const pSec = Math.round(secKm % 60);
     return `${pMin}:${pSec.toString().padStart(2, "0")}/km`;
@@ -46,13 +47,17 @@ export function NewRaceDialog({ isOpen, onClose, onSubmit, submitting }: NewRace
       setFormError("Informe o nome da prova.");
       return;
     }
-    const totalMin = horas * 60 + minutos;
+    if ([distanciaKm, horas, minutos, segundos].includes("")) {
+      setFormError("Preencha a distância e o tempo completo da prova.");
+      return;
+    }
+    const totalMin = Number(horas) * 60 + Number(minutos);
     const res = await onSubmit({
       nomeProva,
       dataProva,
-      distanciaKm,
+      distanciaKm: Number(distanciaKm),
       minutos: totalMin,
-      segundos,
+      segundos: Number(segundos),
       sensacaoEsforco,
       comentarios: comentarios || null,
     });
@@ -66,10 +71,10 @@ export function NewRaceDialog({ isOpen, onClose, onSubmit, submitting }: NewRace
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-white/10 bg-[#161616] p-6 shadow-2xl">
+      <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-white/10 bg-card p-6 shadow-2xl">
         <div className="flex items-center justify-between pb-3">
           <div>
-            <span className="text-[10px] font-black uppercase tracking-widest text-[#FFD700]">Resultado Oficial</span>
+            <span className="text-[10px] font-black uppercase tracking-widest text-primary">Resultado Oficial</span>
             <h2 className="text-xl font-black text-white">Adicionar Prova</h2>
           </div>
           <button type="button" onClick={onClose} className="rounded-full p-2 text-white/40 hover:bg-white/10 hover:text-white">
@@ -92,7 +97,7 @@ export function NewRaceDialog({ isOpen, onClose, onSubmit, submitting }: NewRace
               placeholder="Ex: Meia Maratona Internacional de SP"
               value={nomeProva}
               onChange={(e) => setNomeProva(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-white placeholder-white/25 focus:border-[#FFD700] focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-white placeholder-white/25 focus:border-primary focus:outline-none"
             />
           </div>
 
@@ -104,7 +109,7 @@ export function NewRaceDialog({ isOpen, onClose, onSubmit, submitting }: NewRace
                 required
                 value={dataProva}
                 onChange={(e) => setDataProva(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white focus:border-[#FFD700] focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white focus:border-primary focus:outline-none"
               />
             </div>
             <div>
@@ -116,8 +121,8 @@ export function NewRaceDialog({ isOpen, onClose, onSubmit, submitting }: NewRace
                 max="200"
                 required
                 value={distanciaKm}
-                onChange={(e) => setDistanciaKm(Number(e.target.value))}
-                className="mt-1 w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white focus:border-[#FFD700] focus:outline-none"
+                onChange={(e) => setDistanciaKm(e.target.value === "" ? "" : Number(e.target.value))}
+                className="mt-1 w-full rounded-xl border border-white/10 bg-black/40 px-3 py-2 text-white focus:border-primary focus:outline-none"
               />
             </div>
           </div>
@@ -131,7 +136,7 @@ export function NewRaceDialog({ isOpen, onClose, onSubmit, submitting }: NewRace
                   type="button"
                   onClick={() => setDistanciaKm(d.km)}
                   className={`rounded-lg px-2.5 py-1 text-xs font-bold transition-colors ${
-                    distanciaKm === d.km ? "bg-[#FFD700] text-black" : "bg-white/5 text-white/70 hover:bg-white/10"
+                    distanciaKm === d.km ? "bg-primary text-black" : "bg-white/5 text-white/70 hover:bg-white/10"
                   }`}
                 >
                   {d.label}
@@ -150,7 +155,7 @@ export function NewRaceDialog({ isOpen, onClose, onSubmit, submitting }: NewRace
                   min="0"
                   max="24"
                   value={horas}
-                  onChange={(e) => setHoras(Number(e.target.value))}
+                  onChange={(e) => setHoras(e.target.value === "" ? "" : Number(e.target.value))}
                   className="w-full rounded-xl border border-white/10 bg-black/40 p-2 text-center text-white"
                 />
               </div>
@@ -161,7 +166,7 @@ export function NewRaceDialog({ isOpen, onClose, onSubmit, submitting }: NewRace
                   min="0"
                   max="59"
                   value={minutos}
-                  onChange={(e) => setMinutos(Number(e.target.value))}
+                  onChange={(e) => setMinutos(e.target.value === "" ? "" : Number(e.target.value))}
                   className="w-full rounded-xl border border-white/10 bg-black/40 p-2 text-center text-white"
                 />
               </div>
@@ -172,18 +177,18 @@ export function NewRaceDialog({ isOpen, onClose, onSubmit, submitting }: NewRace
                   min="0"
                   max="59"
                   value={segundos}
-                  onChange={(e) => setSegundos(Number(e.target.value))}
+                  onChange={(e) => setSegundos(e.target.value === "" ? "" : Number(e.target.value))}
                   className="w-full rounded-xl border border-white/10 bg-black/40 p-2 text-center text-white"
                 />
               </div>
             </div>
           </div>
 
-          <div className="flex items-center justify-between rounded-xl border border-[#FFD700]/20 bg-[#FFD700]/[0.05] p-3">
+          <div className="flex items-center justify-between rounded-xl border border-primary/20 bg-primary/[0.05] p-3">
             <span className="flex items-center gap-1.5 text-xs font-medium text-white/60">
-              <Gauge className="size-4 text-[#FFD700]" /> Pace Médio Estimado:
+              <Gauge className="size-4 text-primary" /> Pace Médio Estimado:
             </span>
-            <span className="text-sm font-black text-[#FFD700]">{calculatedPace}</span>
+            <span className="text-sm font-black text-primary">{calculatedPace}</span>
           </div>
 
           <div>
@@ -194,7 +199,7 @@ export function NewRaceDialog({ isOpen, onClose, onSubmit, submitting }: NewRace
               max="10"
               value={sensacaoEsforco}
               onChange={(e) => setSensacaoEsforco(Number(e.target.value))}
-              className="mt-1 w-full accent-[#FFD700]"
+              className="mt-1 w-full accent-primary"
             />
           </div>
 
@@ -205,7 +210,7 @@ export function NewRaceDialog({ isOpen, onClose, onSubmit, submitting }: NewRace
               placeholder="Ex: Subidas no km 12, calor intenso, hidratação a cada 3 km..."
               value={comentarios}
               onChange={(e) => setComentarios(e.target.value)}
-              className="mt-1 w-full rounded-xl border border-white/10 bg-black/40 p-2.5 text-xs text-white placeholder-white/25 focus:border-[#FFD700] focus:outline-none"
+              className="mt-1 w-full rounded-xl border border-white/10 bg-black/40 p-2.5 text-xs text-white placeholder-white/25 focus:border-primary focus:outline-none"
             />
           </div>
 
@@ -220,7 +225,7 @@ export function NewRaceDialog({ isOpen, onClose, onSubmit, submitting }: NewRace
             <button
               type="submit"
               disabled={submitting}
-              className="flex-1 rounded-xl bg-[#FFD700] py-2.5 font-black text-black transition-opacity hover:opacity-95 disabled:opacity-50"
+              className="flex-1 rounded-xl bg-primary py-2.5 font-black text-black transition-opacity hover:opacity-95 disabled:opacity-50"
             >
               {submitting ? "Salvando..." : "Salvar Prova"}
             </button>

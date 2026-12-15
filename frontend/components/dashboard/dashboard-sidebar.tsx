@@ -20,10 +20,10 @@ export function Sidebar({ view, goal, onNavigate }: SidebarProps): React.JSX.Ele
         ))}
       </nav>
       <div className="mt-auto rounded-2xl border border-white/8 bg-white/[0.035] p-4">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FFD700]">Plano ativo</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Plano ativo</p>
         <div className="mt-3 flex items-center justify-between">
           <p className="text-sm font-bold">Objetivo {goal}</p>
-          <Medal className="size-4 text-[#FFD700]" />
+          <Medal className="size-4 text-primary" />
         </div>
         <p className="mt-1 text-xs leading-5 text-white/40">Ciclo de 4 semanas · 3 sessões livres</p>
       </div>
@@ -45,7 +45,7 @@ export function NavButton({
     <button
       onClick={onClick}
       className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-semibold transition ${
-        active ? "bg-[#FFD700] text-black" : "text-white/50 hover:bg-white/5 hover:text-white"
+        active ? "bg-primary text-black" : "text-white/50 hover:bg-white/5 hover:text-white"
       }`}
     >
       <Icon className="size-4" />

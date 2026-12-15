@@ -32,34 +32,34 @@ export function HomeView({
   return (
     <div className="space-y-5">
       <section className="grid gap-5 xl:grid-cols-[minmax(0,1.38fr)_minmax(320px,.72fr)]">
-        <Card className="relative overflow-hidden border-white/8 bg-[#1A1A1A] py-0 shadow-none">
-          <div className="absolute right-[-8%] top-[-28%] size-72 rounded-full bg-[#FFD700]/10 blur-3xl" />
+        <Card className="relative overflow-hidden border-white/8 bg-card py-0 shadow-none">
+          <div className="absolute right-[-8%] top-[-28%] size-72 rounded-full bg-primary/10 blur-3xl" />
           <CardContent className="relative grid min-h-[360px] gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_.9fr]">
             <div className="flex flex-col">
-              <span className="grid size-11 place-items-center rounded-2xl bg-[#FFD700] text-black">
+              <span className="grid size-11 place-items-center rounded-2xl bg-primary text-black">
                 <Sparkles className="size-5" />
               </span>
-              <p className="mt-7 text-xs font-black uppercase tracking-[0.2em] text-[#FFD700]">Seu ciclo em movimento</p>
+              <p className="mt-7 text-xs font-black uppercase tracking-[0.2em] text-primary">Seu ciclo em movimento</p>
               <h2 className="mt-3 max-w-lg text-3xl font-black leading-[1.02] tracking-[-0.055em] sm:text-5xl">
                 Três sessões.<br />Do seu jeito.
               </h2>
               <p className="mt-4 max-w-md text-base leading-7 text-white/55">
                 Sem dias fixos. Complete os blocos no seu ritmo e preserve ao menos um dia leve entre as sessões intensas.
               </p>
-              <Button onClick={() => onNavigate("plan")} className="mt-7 h-11 w-fit rounded-xl bg-[#FFD700] px-5 font-extrabold text-black hover:bg-[#ffe13d]">
+              <Button onClick={() => onNavigate("plan")} className="mt-7 h-11 w-fit rounded-xl bg-primary px-5 font-extrabold text-black hover:bg-primary-hover">
                 Abrir plano da semana <ArrowRight />
               </Button>
             </div>
             <div className="flex flex-col justify-end rounded-[1.6rem] border border-white/8 bg-black/30 p-5">
               <div className="flex items-center justify-between">
                 <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/45">Próximo bloco</p>
-                <span className="rounded-full bg-[#FFD700]/10 px-3 py-1 text-xs font-bold text-[#FFD700]">{goal}</span>
+                <span className="rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">{goal}</span>
               </div>
               <p className="mt-8 text-4xl">{next.icon}</p>
               <h3 className="mt-3 text-xl font-black">{next.name}</h3>
               <p className="mt-2 text-sm leading-6 text-white/50">{next.duration} · alvo {next.zone}</p>
               <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-white/8">
-                <div className="h-full w-1/3 rounded-full bg-[#FFD700]" />
+                <div className="h-full w-1/3 rounded-full bg-primary" />
               </div>
               <p className="mt-3 text-xs text-white/35">{completed.length} de 3 sessões concluídas</p>
             </div>
@@ -93,21 +93,21 @@ export function PersonalizedHome({
   return (
     <div className="space-y-5">
       <section className="grid gap-5 xl:grid-cols-[minmax(0,1.38fr)_minmax(320px,.72fr)]">
-        <Card className="relative overflow-hidden border-white/8 bg-[#1A1A1A] py-0 shadow-none">
-          <div className="absolute right-[-8%] top-[-28%] size-72 rounded-full bg-[#FFD700]/10 blur-3xl" />
+        <Card className="relative overflow-hidden border-white/8 bg-card py-0 shadow-none">
+          <div className="absolute right-[-8%] top-[-28%] size-72 rounded-full bg-primary/10 blur-3xl" />
           <CardContent className="relative flex min-h-[360px] flex-col p-6 sm:p-8">
-            <span className="grid size-11 place-items-center rounded-2xl bg-[#FFD700] text-black"><Sparkles className="size-5" /></span>
-            <p className="mt-7 text-xs font-black uppercase tracking-[0.2em] text-[#FFD700]">Seu plano personalizado</p>
+            <span className="grid size-11 place-items-center rounded-2xl bg-primary text-black"><Sparkles className="size-5" /></span>
+            <p className="mt-7 text-xs font-black uppercase tracking-[0.2em] text-primary">Seu plano personalizado</p>
             <h2 className="mt-3 max-w-2xl text-3xl font-black leading-[1.02] tracking-[-0.055em] sm:text-5xl">
               {week.sessoes.length} sessões.<br />No seu momento.
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-7 text-white/55">{plan.resumo}</p>
-            <Button onClick={() => onNavigate("plan")} className="mt-7 h-11 w-fit rounded-xl bg-[#FFD700] px-5 font-extrabold text-black hover:bg-[#ffe13d]">
+            <Button onClick={() => onNavigate("plan")} className="mt-7 h-11 w-fit rounded-xl bg-primary px-5 font-extrabold text-black hover:bg-primary-hover">
               Abrir plano completo <ArrowRight />
             </Button>
           </CardContent>
         </Card>
-        <Card className="border-[#FFD700]/30 bg-[#FFD700] py-0 text-black shadow-none">
+        <Card className="border-primary/30 bg-primary py-0 text-black shadow-none">
           <CardContent className="flex h-full min-h-[330px] flex-col p-6 sm:p-8">
             <div className="flex items-start justify-between">
               <div>
@@ -136,7 +136,7 @@ export function PersonalizedHome({
 
 export function PaceSpotlight({ result, onClick }: { result: VdotRow; onClick: () => void }): React.JSX.Element {
   return (
-    <Card className="border-[#FFD700]/30 bg-[#FFD700] py-0 text-black shadow-none">
+    <Card className="border-primary/30 bg-primary py-0 text-black shadow-none">
       <CardContent className="flex h-full min-h-[330px] flex-col p-6 sm:p-8">
         <div className="flex items-start justify-between">
           <div>
@@ -159,19 +159,19 @@ export function PaceSpotlight({ result, onClick }: { result: VdotRow; onClick: (
 
 export function CompactWorkout({ workout, done, onToggle }: { workout: Workout; done: boolean; onToggle: () => void }): React.JSX.Element {
   return (
-    <Card className={`border-white/8 py-0 shadow-none transition ${done ? "bg-[#FFD700]/[0.06]" : "bg-[#1a1a1a]"}`}>
+    <Card className={`border-white/8 py-0 shadow-none transition ${done ? "bg-primary/[0.06]" : "bg-card"}`}>
       <CardContent className="flex items-center gap-4 p-5">
         <button
           onClick={onToggle}
           className={`grid size-11 shrink-0 place-items-center rounded-xl border text-lg ${
-            done ? "border-[#FFD700] bg-[#FFD700] text-black" : "border-white/10 bg-black/20"
+            done ? "border-primary bg-primary text-black" : "border-white/10 bg-black/20"
           }`}
           aria-label={done ? "Marcar como pendente" : "Marcar como concluído"}
         >
           {done ? <Check className="size-5" /> : workout.icon}
         </button>
         <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#FFD700]">Sessão {workout.session} · {workout.zone}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">Sessão {workout.session} · {workout.zone}</p>
           <p className={`mt-1 truncate font-bold ${done ? "text-white/45 line-through" : ""}`}>{workout.name}</p>
           <p className="mt-1 text-xs text-white/35">{workout.duration}</p>
         </div>
@@ -182,19 +182,19 @@ export function CompactWorkout({ workout, done, onToggle }: { workout: Workout; 
 
 export function GeneratedCompactSession({ session, done, onToggle }: { session: TrainingSession; done: boolean; onToggle: () => void }): React.JSX.Element {
   return (
-    <Card className={`border-white/8 py-0 shadow-none transition ${done ? "bg-[#FFD700]/[0.06]" : "bg-[#1a1a1a]"}`}>
+    <Card className={`border-white/8 py-0 shadow-none transition ${done ? "bg-primary/[0.06]" : "bg-card"}`}>
       <CardContent className="flex items-center gap-4 p-5">
         <button
           onClick={onToggle}
           className={`grid size-11 shrink-0 place-items-center rounded-xl border ${
-            done ? "border-[#FFD700] bg-[#FFD700] text-black" : "border-white/10 bg-black/20 text-[#FFD700]"
+            done ? "border-primary bg-primary text-black" : "border-white/10 bg-black/20 text-primary"
           }`}
           aria-label={done ? "Marcar como pendente" : "Marcar como concluído"}
         >
           {done ? <Check className="size-5" /> : <Activity className="size-5" />}
         </button>
         <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#FFD700]">Sessão {session.sessao} · {session.tipo}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-primary">Sessão {session.sessao} · {session.tipo}</p>
           <p className={`mt-1 truncate font-bold ${done ? "text-white/45 line-through" : ""}`}>{session.titulo}</p>
           <p className="mt-1 text-xs text-white/35">{session.duracaoMinutos} min · {session.intensidade}</p>
         </div>

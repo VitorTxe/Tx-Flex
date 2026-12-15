@@ -49,7 +49,7 @@ export function AdminTrainingSessionCard({
           </div>
 
           {isDone ? (
-            <Badge variant="outline" className="border-emerald-500/30 bg-emerald-500/10 text-emerald-500 text-[10px] font-bold">
+            <Badge variant="outline" className="border-primary/30 bg-primary/10 text-primary text-[10px] font-bold">
               <CheckCircle2 className="mr-1 size-3" /> Concluído
             </Badge>
           ) : (
@@ -74,7 +74,7 @@ export function AdminTrainingSessionCard({
             <Clock className="size-3 text-primary" /> {session.duracaoMinutos} min
           </span>
           <span className="inline-flex items-center gap-1 rounded-md bg-muted/60 px-2 py-0.5 font-medium text-foreground">
-            <Flame className="size-3 text-amber-500" /> {session.intensidade}
+            <Flame className="size-3 text-primary" /> {session.intensidade}
           </span>
           {session.diaSugerido && (
             <span className="inline-flex items-center gap-1 rounded-md bg-muted/60 px-2 py-0.5 font-medium text-muted-foreground">

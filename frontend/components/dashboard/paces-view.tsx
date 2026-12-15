@@ -13,9 +13,9 @@ export function PacesView({
 }): React.JSX.Element {
   return (
     <div className="space-y-5">
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/8 bg-[#1a1a1a] p-5 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/8 bg-card p-5 sm:flex-row sm:items-center">
         <div className="flex items-center gap-4">
-          <span className="grid size-12 place-items-center rounded-2xl bg-[#FFD700] font-black text-black">
+          <span className="grid size-12 place-items-center rounded-2xl bg-primary font-black text-black">
             {result.vdot}
           </span>
           <div>
@@ -36,14 +36,14 @@ export function PacesView({
           <Card
             key={zone.key}
             className={`group min-h-[230px] overflow-hidden border-white/8 py-0 shadow-none transition hover:-translate-y-1 ${
-              zone.key === "Z4" ? "bg-[#FFD700] text-black" : "bg-[#1a1a1a]"
+              zone.key === "Z4" ? "bg-primary text-black" : "bg-card"
             }`}
           >
             <CardContent className="flex h-full flex-col p-6">
               <div className="flex items-start justify-between">
                 <span
                   className={`grid size-11 place-items-center rounded-xl text-sm font-black ${
-                    zone.key === "Z4" ? "bg-black text-[#FFD700]" : "bg-white/6"
+                    zone.key === "Z4" ? "bg-black text-primary" : "bg-white/6"
                   }`}
                 >
                   {zone.key}
@@ -60,7 +60,7 @@ export function PacesView({
         ))}
         <Card className="min-h-[230px] border-dashed border-white/14 bg-transparent py-0 shadow-none">
           <CardContent className="flex h-full flex-col items-start justify-center p-6">
-            <CircleHelp className="size-7 text-[#FFD700]" />
+            <CircleHelp className="size-7 text-primary" />
             <p className="mt-4 font-bold">Como usar as zonas?</p>
             <p className="mt-2 text-sm leading-6 text-white/45">
               O treino já mostra o pace correto em cada bloco. Você só precisa acompanhar o esforço.

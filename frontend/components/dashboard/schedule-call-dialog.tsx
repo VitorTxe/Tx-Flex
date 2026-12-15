@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { CalendarCheck, CheckCircle2, Clock, LoaderCircle, Send, Video } from "lucide-react";
+import { CheckCircle2, Clock, LoaderCircle, Send, Video } from "lucide-react";
 import { Button } from "@/frontend/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/frontend/components/ui/dialog";
 import { Textarea } from "@/frontend/components/ui/textarea";
@@ -104,7 +104,7 @@ export function ScheduleCallDialog({
             <h4 className="mt-4 text-lg font-black text-foreground">Solicitação Enviada!</h4>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               Sua mensagem de agendamento foi entregue diretamente ao professor. Ele responderá pelo chat do app para
-              combinar o melhor dia e horário da call.
+              combinar o melhor dia e horário da avaliação.
             </p>
             <Button
               onClick={handleClose}
@@ -131,7 +131,7 @@ export function ScheduleCallDialog({
 
             <div>
               <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                Melhor Período para a Call
+                Melhor Período para a Avaliação
               </label>
               <div className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-2">
                 {PREFERRED_PERIODS.map((item) => (
@@ -170,7 +170,7 @@ export function ScheduleCallDialog({
                   </>
                 ) : (
                   <>
-                    <Send className="size-4" /> Enviar Solicitação de Call
+                    <Send className="size-4" /> Enviar Solicitação de Avaliação
                   </>
                 )}
               </Button>

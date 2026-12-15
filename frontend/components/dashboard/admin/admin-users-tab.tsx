@@ -191,7 +191,7 @@ export function AdminUsersTab({ currentUserId }: AdminUsersTabProps): React.JSX.
         {feedback && (
           <div className={`rounded-xl border p-3 text-xs font-semibold ${
             feedback.type === "success"
-              ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-500"
+              ? "border-primary/30 bg-primary/10 text-primary"
               : "border-destructive/30 bg-destructive/10 text-destructive"
           }`}>
             {feedback.message}

@@ -88,6 +88,7 @@ export function useNotifications(isOpen: boolean): UseNotificationsResult {
   );
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void refreshCount();
     const interval = setInterval(() => {
       void refreshCount();
@@ -107,6 +108,7 @@ export function useNotifications(isOpen: boolean): UseNotificationsResult {
 
   useEffect(() => {
     if (isOpen) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       void loadMessages();
       void markAsRead();
     }

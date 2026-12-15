@@ -13,7 +13,7 @@ export function MobileNav({
 }): React.JSX.Element {
   return (
     <nav
-      className="fixed inset-x-2 bottom-2 z-30 flex items-center justify-between rounded-2xl border border-white/10 bg-[#181818]/95 p-1.5 shadow-2xl backdrop-blur lg:hidden"
+      className="fixed inset-x-2 bottom-2 z-30 flex items-center justify-between rounded-2xl border border-white/10 bg-card/95 p-1.5 shadow-2xl backdrop-blur lg:hidden"
       aria-label="Navegação móvel"
     >
       {navItems.filter((item) => item.id !== "profile").map((item) => {
@@ -24,7 +24,7 @@ export function MobileNav({
             key={item.id}
             onClick={() => onNavigate(item.id)}
             className={`flex flex-1 flex-col items-center gap-1 rounded-xl px-1.5 py-1.5 text-[10px] font-semibold transition-colors ${
-              active ? "bg-[#FFD700] text-black" : "text-white/45 hover:text-white/70"
+              active ? "bg-primary text-black" : "text-white/45 hover:text-white/70"
             }`}
           >
             <Icon className="size-4 shrink-0" />
@@ -47,7 +47,7 @@ export function MobileDrawer({
 }): React.JSX.Element {
   return (
     <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-      <aside className="flex h-full w-[min(84vw,340px)] flex-col bg-[#171717] p-5 shadow-2xl">
+      <aside className="flex h-full w-[min(84vw,340px)] flex-col bg-muted p-5 shadow-2xl">
         <div className="flex items-center justify-between">
           <Brand />
           <button

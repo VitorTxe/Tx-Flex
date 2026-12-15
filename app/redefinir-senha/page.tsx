@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Suspense, useEffect, useState } from "react";
+import React, { Suspense, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -18,14 +18,10 @@ function ResetPasswordForm(): React.JSX.Element {
   const [showSenha, setShowSenha] = useState(false);
   const [showConfirmar, setShowConfirmar] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(
+    token ? "" : "Token de redefinição não encontrado. Solicite um novo link de recuperação."
+  );
   const [success, setSuccess] = useState(false);
-
-  useEffect(() => {
-    if (!token) {
-      setError("Token de redefinição não encontrado. Solicite um novo link de recuperação.");
-    }
-  }, [token]);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -69,9 +65,9 @@ function ResetPasswordForm(): React.JSX.Element {
     <Card className="w-full max-w-md border-border bg-card py-0 shadow-2xl">
       <CardContent className="p-6 sm:p-8">
         <div className="mb-6 flex items-center justify-center gap-2.5">
-          <Image src="/logo-symbol.svg" alt="Vida Ativa FLEX" width={32} height={32} priority />
+          <Image src="/logo-symbol.svg?v=4" alt="Tx Flex" width={32} height={32} priority />
           <span className="text-xs font-black tracking-tight text-foreground">
-            VIDA ATIVA <span className="text-primary">FLEX</span>
+            Tx <span className="text-primary">Flex</span>
           </span>
         </div>
 

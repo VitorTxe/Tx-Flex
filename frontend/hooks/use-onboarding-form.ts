@@ -12,9 +12,9 @@ import type {
 
 export interface OnboardingFormState {
   step: number;
-  idade: number;
-  pesoKg: number;
-  alturaCm: number;
+  idade: number | "";
+  pesoKg: number | "";
+  alturaCm: number | "";
   nivelExperiencia: RunningLevel;
   focoPrincipal: CycleFocus;
   distanciaAlvo: TargetDistance;
@@ -22,11 +22,11 @@ export interface OnboardingFormState {
   diasPreferenciais: Weekday[];
   terrenoPrincipal: TerrainPreference;
   tipoTeste: TestInputType;
-  minutosTeste: number;
-  segundosTeste: number;
+  minutosTeste: number | "";
+  segundosTeste: number | "";
   distanciaProva: "5k" | "10k";
-  minutosProva: number;
-  segundosProva: number;
+  minutosProva: number | "";
+  segundosProva: number | "";
   submitting: boolean;
   error: string;
 }
@@ -36,9 +36,9 @@ export function useOnboardingForm(
   onComplete: (plan: GeneratedTrainingPlan) => void
 ) {
   const [step, setStep] = useState(1);
-  const [idade, setIdade] = useState(initialProfile?.idade ?? 30);
-  const [pesoKg, setPesoKg] = useState(initialProfile?.pesoKg ?? 70);
-  const [alturaCm, setAlturaCm] = useState(initialProfile?.alturaCm ?? 170);
+  const [idade, setIdade] = useState<number | "">(initialProfile?.idade ?? 30);
+  const [pesoKg, setPesoKg] = useState<number | "">(initialProfile?.pesoKg ?? 70);
+  const [alturaCm, setAlturaCm] = useState<number | "">(initialProfile?.alturaCm ?? 170);
   const [nivelExperiencia, setNivelExperiencia] = useState<RunningLevel>(
     initialProfile?.nivelExperiencia ?? "iniciante"
   );
@@ -60,11 +60,11 @@ export function useOnboardingForm(
   const [tipoTeste, setTipoTeste] = useState<TestInputType>(
     initialProfile?.tipoTeste ?? "sem_teste"
   );
-  const [minutosTeste, setMinutosTeste] = useState(14);
-  const [segundosTeste, setSegundosTeste] = useState(30);
+  const [minutosTeste, setMinutosTeste] = useState<number | "">(14);
+  const [segundosTeste, setSegundosTeste] = useState<number | "">(30);
   const [distanciaProva, setDistanciaProva] = useState<"5k" | "10k">("5k");
-  const [minutosProva, setMinutosProva] = useState(27);
-  const [segundosProva, setSegundosProva] = useState(30);
+  const [minutosProva, setMinutosProva] = useState<number | "">(27);
+  const [segundosProva, setSegundosProva] = useState<number | "">(30);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
@@ -93,6 +93,12 @@ export function useOnboardingForm(
   }
 
   async function submit() {
+    if ([idade, pesoKg, alturaCm].includes("") ||
+      (tipoTeste === "teste_3k" && [minutosTeste, segundosTeste].includes("")) ||
+      (tipoTeste === "prova_recente" && [minutosProva, segundosProva].includes(""))) {
+      setError("Preencha os campos numéricos antes de continuar.");
+      return;
+    }
     setSubmitting(true);
     setError("");
     try {

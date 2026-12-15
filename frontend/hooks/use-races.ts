@@ -32,8 +32,33 @@ export function useRaces() {
   }, []);
 
   useEffect(() => {
-    fetchRaces();
-  }, [fetchRaces]);
+    let ignore = false;
+    async function init() {
+      try {
+        const res = await fetch("/api/races");
+        if (!res.ok) throw new Error("Não foi possível carregar as provas.");
+        const data = (await res.json()) as RacesResponseData;
+        if (!ignore) {
+          setRaces(data.races ?? []);
+          setStats(data.stats ?? { totalProvas: 0, kmTotal: 0, recordesPessoais: [] });
+          setError("");
+        }
+      } catch (err: unknown) {
+        console.error("Erro ao buscar histórico de provas:", err);
+        if (!ignore) {
+          setError(err instanceof Error ? err.message : "Erro desconhecido ao carregar provas.");
+        }
+      } finally {
+        if (!ignore) {
+          setLoading(false);
+        }
+      }
+    }
+    void init();
+    return () => {
+      ignore = true;
+    };
+  }, []);
 
   const addRace = useCallback(async (payload: NewRacePayload): Promise<{ success: boolean; error?: string }> => {
     try {

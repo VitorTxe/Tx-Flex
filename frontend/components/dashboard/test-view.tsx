@@ -7,12 +7,12 @@ import { Input } from "@/frontend/components/ui/input";
 import type { VdotRow } from "@/frontend/lib/fitness-data";
 
 interface TestViewProps {
-  minutes: number;
-  seconds: number;
+  minutes: number | "";
+  seconds: number | "";
   result: VdotRow;
   message: string;
-  onMinutes: (value: number) => void;
-  onSeconds: (value: number) => void;
+  onMinutes: (value: number | "") => void;
+  onSeconds: (value: number | "") => void;
   onCalculate: () => void;
   onSeePaces: () => void;
 }
@@ -29,13 +29,13 @@ export function TestView({
 }: TestViewProps): React.JSX.Element {
   return (
     <div className="grid gap-5 xl:grid-cols-[minmax(0,1.25fr)_minmax(320px,.75fr)]">
-      <Card className="overflow-hidden border-white/8 bg-[#1A1A1A] py-0 shadow-none">
+      <Card className="overflow-hidden border-white/8 bg-card py-0 shadow-none">
         <CardContent className="grid min-h-[540px] gap-10 p-6 sm:p-8 lg:grid-cols-[1fr_.9fr]">
           <div className="flex flex-col">
-            <span className="grid size-12 place-items-center rounded-2xl bg-[#FFD700] text-black">
+            <span className="grid size-12 place-items-center rounded-2xl bg-primary text-black">
               <TimerReset className="size-6" />
             </span>
-            <p className="mt-8 text-xs font-black uppercase tracking-[0.2em] text-[#FFD700]">Teste de 3 km</p>
+            <p className="mt-8 text-xs font-black uppercase tracking-[0.2em] text-primary">Teste de 3 km</p>
             <h2 className="mt-3 max-w-md text-4xl font-black leading-[1.04] tracking-[-0.055em]">
               Um teste simples. Sete ritmos úteis.
             </h2>
@@ -52,17 +52,17 @@ export function TestView({
             <p className="mt-1 text-sm text-white/40">Preencha minutos e segundos.</p>
             <div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-end gap-3">
               <NumberField label="Minutos" value={minutes} min={9} max={18} onChange={onMinutes} />
-              <span className="pb-5 text-2xl font-black text-[#FFD700]">:</span>
+              <span className="pb-5 text-2xl font-black text-primary">:</span>
               <NumberField label="Segundos" value={seconds} min={0} max={59} onChange={onSeconds} />
             </div>
-            <Button onClick={onCalculate} className="mt-5 h-12 rounded-xl bg-[#FFD700] font-extrabold text-black hover:bg-[#ffe13d]">
+            <Button onClick={onCalculate} className="mt-5 h-12 rounded-xl bg-primary font-extrabold text-black hover:bg-primary-hover">
               Calcular minhas zonas <ChevronRight />
             </Button>
-            <p className="mt-4 min-h-5 text-sm text-[#FFD700]" role="status">{message}</p>
+            <p className="mt-4 min-h-5 text-sm text-primary" role="status">{message}</p>
           </div>
         </CardContent>
       </Card>
-      <Card className="border-[#FFD700]/25 bg-[#FFD700] py-0 text-black shadow-none">
+      <Card className="border-primary/25 bg-primary py-0 text-black shadow-none">
         <CardContent className="flex h-full min-h-[390px] flex-col p-7">
           <div className="flex items-start justify-between">
             <div>
@@ -93,10 +93,10 @@ function NumberField({
   onChange,
 }: {
   label: string;
-  value: number;
+  value: number | "";
   min: number;
   max: number;
-  onChange: (value: number) => void;
+  onChange: (value: number | "") => void;
 }): React.JSX.Element {
   return (
     <label className="text-xs font-bold uppercase tracking-[0.14em] text-white/40">
@@ -106,8 +106,8 @@ function NumberField({
         min={min}
         max={max}
         value={value}
-        onChange={(event) => onChange(Number(event.target.value))}
-        className="mt-2 h-16 rounded-xl border-white/10 bg-[#121212] px-4 text-center text-2xl font-black text-white"
+        onChange={(event) => onChange(event.target.value === "" ? "" : Number(event.target.value))}
+        className="mt-2 h-16 rounded-xl border-white/10 bg-muted px-4 text-center text-2xl font-black text-white"
       />
     </label>
   );
@@ -116,7 +116,7 @@ function NumberField({
 function InfoPill({ icon: Icon, label, value }: { icon: LucideIcon; label: string; value: string }): React.JSX.Element {
   return (
     <div className="rounded-2xl border border-white/8 bg-black/20 p-4">
-      <Icon className="size-4 text-[#FFD700]" />
+      <Icon className="size-4 text-primary" />
       <p className="mt-3 text-xs text-white/35">{label}</p>
       <p className="mt-1 text-sm font-bold">{value}</p>
     </div>

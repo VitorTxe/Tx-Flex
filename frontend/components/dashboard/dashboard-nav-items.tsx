@@ -1,5 +1,4 @@
-import React from "react";
-import { CalendarDays, Gauge, GraduationCap, Home, TimerReset, Trophy, UserRound } from "lucide-react";
+import { CalendarDays, Gauge, Home, TimerReset, Trophy, UserRound } from "lucide-react";
 import type { NavItem, PageTitleMeta, View } from "@/frontend/types/dashboard.types";
 
 export const navItems: NavItem[] = [
@@ -24,5 +23,5 @@ export const pageTitles: Record<View, PageTitleMeta> = {
 export { Brand, BrandSymbol } from "@/frontend/components/ui/brand-logo";
 
 export function initials(name: string): string {
-  return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase() ?? "").join("") || "VA";
+  return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase() ?? "").join("") || "TX";
 }

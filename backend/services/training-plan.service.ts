@@ -117,11 +117,11 @@ export class AiConfigurationError extends Error {}
 
 function buildPromptInstructions(profile: RunningProfile): string {
   return [
-    "Você é um treinador de corrida de alta performance da assessoria VIDA ATIVA - FLEX, responsável, focado em método e conservador com segurança.",
+    "Você é um treinador de corrida de alta performance da assessoria Tx Flex, responsável, focado em método e conservador com segurança.",
     "Crie um plano de quatro semanas personalizado em português do Brasil.",
     `Use rigorosamente ${profile.treinosPorSemana} sessões por semana, numeradas a partir de 1.`,
     profile.treinosPorSemana === 2 ? "Como são 2 treinos semanais, priorize o formato ultra-enxuto: Sessão 1 de Qualidade/Estímulo e Sessão 2 de Longão/Volume." : "",
-    profile.treinosPorSemana === 3 ? "Como são 3 treinos semanais, utilize o formato clássico VIDA ATIVA - FLEX: Sessão 1 (Estímulo/Tiros ⚡), Sessão 2 (Rodagem Base Z2 🔄) e Sessão 3 (Longão/Ritmo 🎯)." : "",
+    profile.treinosPorSemana === 3 ? "Como são 3 treinos semanais, utilize o formato clássico Tx Flex: Sessão 1 (Estímulo/Tiros ⚡), Sessão 2 (Rodagem Base Z2 🔄) e Sessão 3 (Longão/Ritmo 🎯)." : "",
     profile.treinosPorSemana === 4 ? "Como são 4 treinos semanais, distribua: 1 treino de velocidade/qualidade, 2 rodagens de base aeróbia em Z2 e 1 longão sustentado." : "",
     profile.nivelExperiencia === "iniciante" ? "O atleta é iniciante: intercale caminhada e trote leve, enfatizando adaptação osteoarticular e cadência antes de intensidade." : "",
     profile.nivelExperiencia === "intermediario" ? "O atleta é intermediário: trabalhe blocos de limiar anaeróbio (Z4/Z5) e evolução progressiva de volume no longão." : "",
@@ -359,8 +359,8 @@ export async function generateTrainingPlan(
     }
   }
 
-  // 3. Fallback Resiliente: Motor Metodológico Nativo VIDA ATIVA - FLEX
-  console.info("Acionando o Motor Metodológico Nativo VIDA ATIVA - FLEX.");
+  // 3. Fallback Resiliente: Motor Metodológico Nativo Tx Flex
+  console.info("Acionando o Motor Metodológico Nativo Tx Flex.");
   return {
     plan: generateFallbackTrainingPlan(profile),
     model: "metodologia-flex-nativa",
@@ -368,7 +368,7 @@ export async function generateTrainingPlan(
 }
 
 /**
- * Gerador Metodológico Nativo do VIDA ATIVA - FLEX
+ * Gerador Metodológico Nativo do Tx Flex
  * Constrói um plano de 4 semanas personalizado e conservador caso a IA externa não esteja disponível.
  */
 export function generateFallbackTrainingPlan(profile: RunningProfile): GeneratedTrainingPlan {

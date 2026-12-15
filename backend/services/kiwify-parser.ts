@@ -60,7 +60,7 @@ export function normalizeKiwifyPayload(raw: KiwifyWebhookRawPayload): Normalized
     customerEmail: customer.email?.trim().toLowerCase() || "",
     customerPhone: customer.mobile?.trim(),
     productId: product.product_id,
-    productName: product.product_name || "Vida Ativa - FLEX",
+    productName: product.product_name || "Tx Flex",
     planId: plan.id,
     planName: plan.name || "Assinatura FLEX",
     subscriptionStatus,

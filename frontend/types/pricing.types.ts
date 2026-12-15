@@ -8,9 +8,9 @@ export interface PricingPlan {
   installmentPrefix?: string;
   pricePerMonth: string;
   billingPeriod: string;
-  totalText: string;
+  totalText?: string;
   helperText?: string;
-  ctaText: string;
+  ctaText?: string;
   checkoutUrl?: string;
   features?: string[];
 }

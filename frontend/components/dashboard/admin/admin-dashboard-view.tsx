@@ -10,16 +10,28 @@ import { AdminUsersTab } from "./admin-users-tab";
 
 interface AdminDashboardViewProps {
   currentUserId?: string;
+  activeTab?: "trainings" | "users";
+  onTabChange?: (tab: "trainings" | "users") => void;
 }
 
-export function AdminDashboardView({ currentUserId }: AdminDashboardViewProps): React.JSX.Element {
-  const [activeTab, setActiveTab] = useState<"trainings" | "users">("trainings");
+export function AdminDashboardView({
+  currentUserId,
+  activeTab: controlledTab,
+  onTabChange,
+}: AdminDashboardViewProps): React.JSX.Element {
+  const [localTab, setLocalTab] = useState<"trainings" | "users">("trainings");
+  const tab = controlledTab ?? localTab;
   const [students, setStudents] = useState<StudentSummary[]>([]);
   const [selectedStudentId, setSelectedStudentId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const reloadStudents = async () => {
+  const handleTabChange = (nextTab: "trainings" | "users") => {
+    setLocalTab(nextTab);
+    onTabChange?.(nextTab);
+  };
+
+  const reloadStudents = React.useCallback(async () => {
     try {
       const res = await fetch("/api/admin/students");
       if (!res.ok) throw new Error("Não foi possível recarregar alunos.");
@@ -28,7 +40,7 @@ export function AdminDashboardView({ currentUserId }: AdminDashboardViewProps): 
     } catch (err: unknown) {
       console.error("Erro ao recarregar alunos:", err);
     }
-  };
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -39,10 +51,9 @@ export function AdminDashboardView({ currentUserId }: AdminDashboardViewProps): 
       })
       .then((data) => {
         if (active) {
-          setStudents(data.students || []);
-          if (data.students && data.students.length > 0 && !selectedStudentId) {
-            setSelectedStudentId(data.students[0].idAluno);
-          }
+          const list = data.students || [];
+          setStudents(list);
+          setSelectedStudentId((prev) => prev ?? (list.length > 0 ? list[0].idAluno : null));
           setLoading(false);
         }
       })
@@ -56,7 +67,7 @@ export function AdminDashboardView({ currentUserId }: AdminDashboardViewProps): 
     return () => {
       active = false;
     };
-  }, [selectedStudentId]);
+  }, []);
 
   const selectedStudent = students.find((s) => s.idAluno === selectedStudentId) ?? students[0];
 
@@ -78,23 +89,14 @@ export function AdminDashboardView({ currentUserId }: AdminDashboardViewProps): 
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <span className="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-primary">
-            <GraduationCap className="size-4" /> Painel do Treinador (Admin)
-          </span>
-          <h1 className="mt-1 text-2xl font-black text-foreground">
-            {activeTab === "trainings" ? "Gestão de Alunos & Treinos" : "Gestão de Acessos & Usuários"}
-          </h1>
-        </div>
-
-        {/* Seletor de Abas Responsivo */}
-        <div className="flex rounded-xl border border-border bg-card p-1">
+      {/* Barra de Seleção de Abas do Treinador */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border/50 pb-4">
+        <div className="flex w-full sm:w-auto rounded-xl border border-border bg-card p-1 shadow-xs">
           <button
             type="button"
-            onClick={() => setActiveTab("trainings")}
-            className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-              activeTab === "trainings"
+            onClick={() => handleTabChange("trainings")}
+            className={`flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-bold transition ${
+              tab === "trainings"
                 ? "bg-primary text-primary-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground"
             }`}
@@ -103,9 +105,9 @@ export function AdminDashboardView({ currentUserId }: AdminDashboardViewProps): 
           </button>
           <button
             type="button"
-            onClick={() => setActiveTab("users")}
-            className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs font-bold transition ${
-              activeTab === "users"
+            onClick={() => handleTabChange("users")}
+            className={`flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-bold transition ${
+              tab === "users"
                 ? "bg-primary text-primary-foreground shadow-sm"
                 : "text-muted-foreground hover:text-foreground"
             }`}
@@ -113,9 +115,14 @@ export function AdminDashboardView({ currentUserId }: AdminDashboardViewProps): 
             <ShieldCheck className="size-3.5" /> Gestão de Usuários
           </button>
         </div>
+
+        <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
+          <GraduationCap className="size-4 text-primary" />
+          <span>{tab === "trainings" ? `${students.length} alunos monitorados` : "Controle de permissões e acessos"}</span>
+        </div>
       </div>
 
-      {activeTab === "trainings" ? (
+      {tab === "trainings" ? (
         <div className="grid gap-5 lg:grid-cols-[minmax(300px,360px)_1fr]">
           <AdminStudentsList
             students={students}

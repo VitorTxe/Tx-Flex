@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useRouter } from "next/navigation";
 import { ArrowRight, Lock, Sparkles } from "lucide-react";
 import { Button } from "@/frontend/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/frontend/components/ui/dialog";
@@ -17,13 +18,15 @@ export function UpgradePlanDialog({
   onOpenChange,
   gateInfo,
 }: UpgradePlanDialogProps): React.JSX.Element {
+  const router = useRouter();
+
   if (!gateInfo) {
     return <></>;
   }
 
   const handleUpgradeClick = () => {
     onOpenChange(false);
-    window.location.assign("/planos");
+    router.push("/planos");
   };
 
   return (

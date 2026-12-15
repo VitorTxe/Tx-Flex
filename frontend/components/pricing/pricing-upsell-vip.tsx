@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useRouter } from "next/navigation";
 import { ArrowRight, Check, MessageSquare, ShieldCheck, UserCheck } from "lucide-react";
 import { Button } from "@/frontend/components/ui/button";
 import { Card, CardContent } from "@/frontend/components/ui/card";
@@ -11,16 +12,18 @@ interface PricingUpsellVipProps {
 }
 
 export function PricingUpsellVip({ plan }: PricingUpsellVipProps): React.JSX.Element {
+  const router = useRouter();
+
   const handleContact = () => {
     if (plan.contactUrl) {
       window.open(plan.contactUrl, "_blank", "noopener,noreferrer");
       return;
     }
-    window.location.assign("/?mode=register&plan=vip");
+    router.push("/?mode=register&plan=vip");
   };
 
   return (
-    <Card className="relative overflow-hidden rounded-2xl border border-primary/30 bg-gradient-to-r from-card via-card to-primary/5 p-0 shadow-lg">
+    <Card className="relative overflow-hidden rounded-2xl border border-primary/30 bg-linear-to-r from-card via-card to-primary/5 p-0 shadow-lg">
       <CardContent className="flex flex-col gap-8 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-2xl space-y-4">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-primary">
@@ -47,7 +50,7 @@ export function PricingUpsellVip({ plan }: PricingUpsellVipProps): React.JSX.Ele
           </div>
         </div>
 
-        <div className="flex shrink-0 flex-col items-start gap-4 rounded-xl border border-border bg-background/50 p-6 sm:items-center lg:min-w-[280px]">
+        <div className="flex shrink-0 flex-col items-start gap-4 rounded-xl border border-border bg-background/50 p-6 sm:items-center lg:min-w-70">
           <div className="text-left sm:text-center">
             <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
               Investimento

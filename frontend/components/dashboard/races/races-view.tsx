@@ -11,10 +11,10 @@ export function RacesView(): React.JSX.Element {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/8 bg-[#1a1a1a] p-5 sm:flex-row sm:items-center sm:p-6">
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/8 bg-card p-5 sm:flex-row sm:items-center sm:p-6">
         <div>
           <div className="flex items-center gap-2">
-            <span className="rounded-full bg-[#FFD700] px-3 py-1 text-xs font-black text-black">
+            <span className="rounded-full bg-primary px-3 py-1 text-xs font-black text-black">
               HISTÓRICO COMPETITIVO
             </span>
             <span className="text-xs text-white/40">{races.length} provas cadastradas</span>
@@ -27,7 +27,7 @@ export function RacesView(): React.JSX.Element {
         <button
           type="button"
           onClick={() => setDialogOpen(true)}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFD700] px-5 py-3 text-xs font-black text-black transition-all hover:bg-[#FFD700]/90 active:scale-[0.98]"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-xs font-black text-black transition-all hover:bg-primary/90 active:scale-[0.98]"
         >
           <Plus className="size-4 stroke-[3]" /> Adicionar Prova
         </button>
@@ -42,8 +42,8 @@ export function RacesView(): React.JSX.Element {
           ))}
         </div>
       ) : races.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 bg-[#1a1a1a]/40 px-6 py-16 text-center">
-          <div className="grid size-14 place-items-center rounded-2xl bg-[#FFD700]/10 text-[#FFD700]">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 bg-card/40 px-6 py-16 text-center">
+          <div className="grid size-14 place-items-center rounded-2xl bg-primary/10 text-primary">
             <Trophy className="size-7" />
           </div>
           <h3 className="mt-4 text-base font-black text-white">Nenhuma prova registrada ainda</h3>
@@ -53,7 +53,7 @@ export function RacesView(): React.JSX.Element {
           <button
             type="button"
             onClick={() => setDialogOpen(true)}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl border border-[#FFD700]/30 bg-[#FFD700]/10 px-4 py-2.5 text-xs font-black text-[#FFD700] hover:bg-[#FFD700]/20"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl border border-primary/30 bg-primary/10 px-4 py-2.5 text-xs font-black text-primary hover:bg-primary/20"
           >
             <Plus className="size-4" /> Adicionar Primeira Prova
           </button>
